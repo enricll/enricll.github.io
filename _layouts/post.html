@@ -10,9 +10,9 @@ layout: default
   <h1 class="postTitle">{{ page.title }}</h1>
   {% assign reading_time = page.content | strip_html | number_of_words | plus: 199 | divided_by: 200 %}
   <p class="meta">
-    <span class="metaItem"><span class="metaIcon" aria-hidden="true">&#128197;</span><span class="srOnly">Publicat el </span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time></span>
-    <span class="metaItem"><span class="metaIcon" aria-hidden="true">&#9201;</span><span class="time">{{ reading_time }} min de lectura</span></span>{% if page.tags %}
-    <span class="metaItem"><span class="metaIcon" aria-hidden="true">&#127991;</span><span class="srOnly">Etiquetes: </span>
+    <span class="metaItem"><svg class="metaIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="srOnly">Publicat el </span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time></span>
+    <span class="metaItem"><svg class="metaIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="time">{{ reading_time }} min de lectura</span></span>{% if page.tags %}
+    <span class="metaItem"><svg class="metaIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L3 12.3V3h9.3l7.7 7.7a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r=".8" fill="currentColor" stroke="none"/></svg><span class="srOnly">Etiquetes: </span>
   {% for tag in page.tags %}
     <a href="/tags/#{{ tag | slugify }}" class="post-tag">{{ tag }}</a>
   {% endfor %}
