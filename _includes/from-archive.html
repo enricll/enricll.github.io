@@ -1,0 +1,18 @@
+{% assign current_year = site.time | date: "%Y" %}
+{% capture shelf %}
+  {% for entry in site.posts %}
+    {% assign year = entry.date | date: "%Y" %}
+    {% unless year == current_year or picks contains entry.url %}
+      <a href="{{ entry.url | relative_url }}"><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%d.%m.%Y' }}</time><span>{{ entry.title | strip_html | escape }} </span></a>
+    {% endunless %}
+  {% endfor %}
+{% endcapture %}
+<section class="rediscover" aria-label="De l’arxiu" hidden>
+  <h2>De <em>l’arxiu</em></h2>
+  <button type="button" aria-controls="old-story">Un altre article
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4m4-5c2-3 3-3 7-3m-3-3 3 3-3 3"/></svg>
+  </button>
+  <div id="old-story" aria-live="polite" aria-atomic="true"></div>
+  <template>{{ shelf }}</template>
+</section>
+<script src="{{ '/assets/js/from-archive.js' | relative_url }}" defer></script>

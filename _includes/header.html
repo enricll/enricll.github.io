@@ -1,7 +1,8 @@
  <div class="header">
      <div class="container">
          <h1 class="logo"><a href="{{ site.baseurl }}/">{{ site.title }}</a></h1>
-         <nav class="nav-collapse">
+         <button type="button" class="menu-button" aria-expanded="false" aria-controls="main-nav" hidden>Menú</button>
+         <nav class="nav-collapse" id="main-nav">
              <ul class="noList">
                  {% for link in site.navigation %}{% assign current = nil %}{% if link.url == '/' and page.url == '/' %}{% assign current = 'current' %}{% elsif link.url != '/' and page.url contains link.url %}{% assign current = 'current' %}{% endif %}
                  <li class="element {% if forloop.first %}first{% endif %} {{ current }} {% if forloop.last %}last{% endif %}">
