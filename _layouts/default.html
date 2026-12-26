@@ -3,7 +3,14 @@
 
 {% include head.html %}
 
-<body{% if page.home %} class="home-page"{% endif %}>
+{% assign issue = nil %}
+{% if page.layout == 'post' %}
+  {% for season in site.data.year_in_review %}
+    {% assign match = season.entries | where: 'url', page.url | first %}
+    {% if match %}{% assign issue = season %}{% break %}{% endif %}
+  {% endfor %}
+{% endif %}
+<body{% if page.home %} class="home-page"{% elsif page.layout == 'post' %} class="article-page"{% endif %}{% if issue %} style="--edition: {{ issue.color }}"{% endif %}>
 
    {% include header.html %}
 

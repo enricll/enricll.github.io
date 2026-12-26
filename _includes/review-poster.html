@@ -1,0 +1,20 @@
+{% assign seasons = site.data.year_in_review %}
+<aside id="reculls" class="review-poster" aria-label="Reculls anuals">
+  <a class="review-all" href="{{ '/year-in-review/' | relative_url }}">
+    <span>Any <em>a</em> any</span>
+    <svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 24h37M24 6l18 18-18 18"/></svg>
+    <span class="review-caption">Explora tots els reculls</span>
+  </a>
+  <div class="review-strip">
+    {% for edition in seasons reversed %}
+      {% if edition.entries %}
+        <a href="{{ '/year-in-review/' | relative_url }}#any-{{ edition.year }}" {% if edition.year == include.year %}class="review-current"{% endif %} aria-label="{{ edition.year }} · {{ edition.entries.size }} {% if edition.entries.size == 1 %}recull{% else %}reculls{% endif %}">
+          {% for item in edition.entries %}<i aria-hidden="true"></i>{% endfor %}
+          <span>{{ edition.year | slice: -2, 2 }}</span>
+        </a>
+      {% else %}
+        <span class="review-gap" aria-hidden="true">{{ edition.year | slice: -2, 2 }}</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+</aside>

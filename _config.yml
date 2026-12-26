@@ -25,6 +25,8 @@ navigation:
    url: /
  - title: Blog
    url: /blog/
+ - title: Any a any
+   url: /year-in-review/
  - title: Colophon
    url: /about
 

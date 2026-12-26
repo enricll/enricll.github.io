@@ -5,12 +5,40 @@ title: Enric Llonch
 description: Pàgina personal d'Enric Llonch. Barcelona, enllaços i blog.
 ---
 
-<main id="home" class="home-intro">
-  <p>Benvingut al meu racó d'internet. Escric de tant en tant sobre música, cinema i videojocs.</p>
-
-  <nav class="home-links" aria-label="Enllaços principals">
-    <a class="button" href="{{ '/blog/' | prepend: site.baseurl }}">Llegir el blog <span aria-hidden="true">&rarr;</span></a>
-    <a href="https://www.linkedin.com/in/enricllonch/">LinkedIn <span aria-hidden="true">&nearr;</span></a>
-    <a href="https://www.last.fm/user/enricll">Last.fm <span aria-hidden="true">&nearr;</span></a>
-  </nav>
+<main class="front">
+  <div class="opening">
+    <div class="welcome">
+      <p>Encara tinc un <em>blog.</em></p>
+      <p>Hi escric de tant en tant sobre música, cinema i videojocs. Últimament, sobretot, hi faig llistes.</p>
+      <nav aria-label="Perfils"><a href="https://www.linkedin.com/in/enricllonch/">LinkedIn ↗</a><a href="https://www.last.fm/user/enricll">Last.fm ↗</a></nav>
+    </div>
+    {% assign latest = site.data.year_in_review | first %}
+    {% include review-poster.html year=latest.year %}
+  </div>
+  <section class="now" aria-labelledby="now-title">
+    <h2 id="now-title">Ara <em>mateix</em></h2>
+    <div>
+      {% for item in site.data.now %}
+      <a href="{{ item.url | escape }}">
+        <small>{% include review-icon.html kind=item.kind %}{{ item.label | escape }}</small>
+        <span>{{ item.title | escape }}</span>
+        <small>{{ item.detail | escape }} ↗</small>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  <div class="front-heading"><h2>Del blog</h2><a href="{{ '/blog/' | relative_url }}">Tots els articles →</a></div>
+  <section class="picks" aria-label="Articles destacats">
+    {% assign picks = '/cancons-2026/|/albums-2026/|/pelicules-2022/|/videojocs-2022/' | split: '|' %}
+    {% for path in picks %}
+      {% assign story = site.posts | where: 'url', path | first %}
+      {% if story %}
+      <a href="{{ story.url | relative_url }}">
+        {% if forloop.first %}<img src="{{ '/assets/img/' | append: story.image | relative_url }}" alt="">{% endif %}
+        <small>{{ story.date | date: '%d.%m.%Y' }}</small>
+        <span>{{ story.title | escape }} <b aria-hidden="true">↗</b></span>
+      </a>
+      {% endif %}
+    {% endfor %}
+  </section>
 </main>

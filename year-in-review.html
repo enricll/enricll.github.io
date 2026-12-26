@@ -1,0 +1,29 @@
+---
+layout: default
+title: Any a any
+description: Els reculls anuals de música, cinema, videojocs i cultura.
+permalink: /year-in-review/
+---
+
+<section class="music-review" aria-labelledby="music-review-title">
+  <h1 class="pageTitle" id="music-review-title">Any a any</h1>
+  <ol class="music-timeline noList">
+    {% for group in site.data.year_in_review %}
+      <li {% if group.color %}style="--edition: {{ group.color }}"{% endif %} id="any-{{ group.year }}" class="music-year{% unless group.entries %} music-year-empty{% endunless %}">
+        <h2>{{ group.year }}</h2>
+        {% if group.entries %}
+          <ul class="music-year-links noList">
+            {% for entry in group.entries %}
+              {% assign review = site.posts | where: 'url', entry.url | first %}
+              {% if review %}
+                <li><a href="{{ review.url | relative_url }}" title="{{ review.title | escape }}">{% include review-icon.html kind=entry.kind %}<span>{{ entry.label }}</span></a></li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% else %}
+          <span class="music-year-note">Sense recull publicat</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</section>

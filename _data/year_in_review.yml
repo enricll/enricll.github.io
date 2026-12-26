@@ -1,0 +1,73 @@
+- year: 2026
+  color: "#303ca4"
+  entries:
+    - {url: /albums-2026/, label: 'Àlbums i EPs', kind: album}
+    - {url: /cancons-2026/, label: Cançons, kind: song}
+- year: 2025
+- year: 2024
+- year: 2023
+- year: 2022
+  color: "#883455"
+  entries:
+    - {url: /albums-2022/, label: Àlbums, kind: album}
+    - {url: /pelicules-2022/, label: Pel·lícules, kind: film}
+    - {url: /videojocs-2022/, label: Videojocs, kind: game}
+- year: 2021
+  color: "#115955"
+  entries:
+    - {url: /albums-2021/, label: Àlbums, kind: album}
+    - {url: /pelicules-2021/, label: Pel·lícules, kind: film}
+    - {url: /videojocs-2021/, label: Videojocs, kind: game}
+- year: 2020
+  color: "#6840a0"
+  entries:
+    - {url: /albums-2020/, label: Àlbums, kind: album}
+    - {url: /singles-2020/, label: Singles, kind: song}
+    - {url: /eps-2020/, label: EPs, kind: ep}
+- year: 2019
+  color: "#93441d"
+  entries:
+    - {url: /albums-2019/, label: Àlbums, kind: album}
+    - {url: /singles-2019/, label: Singles, kind: song}
+    - {url: /eps-2019/, label: EPs, kind: ep}
+    - {url: /pelicules-2019/, label: Pel·lícules, kind: film}
+- year: 2018
+  color: "#1f527d"
+  entries:
+    - {url: /albums-2018/, label: Àlbums, kind: album}
+    - {url: /singles-2018/, label: Singles, kind: song}
+    - {url: /eps-2018/, label: EPs, kind: ep}
+    - {url: /pelicules-2018/, label: Pel·lícules, kind: film}
+- year: 2017
+  color: "#833874"
+  entries:
+    - {url: /albums-2017/, label: Àlbums, kind: album}
+    - {url: /singles-2017/, label: Singles, kind: song}
+    - {url: /eps-2017/, label: EPs, kind: ep}
+    - {url: /les-100-canons-infravalorades-del-2017/, label: Cançons infravalorades, kind: song}
+    - {url: /el-meu-any-en-msica-2017/, label: Estadístiques, kind: stats}
+- year: 2016
+  color: "#38573c"
+  entries:
+    - {url: /albums-2016/, label: Àlbums, kind: album}
+    - {url: /singles-2016/, label: Singles, kind: song}
+    - {url: /eps-2016/, label: EPs, kind: ep}
+    - {url: /el-meu-any-en-msica-2016/, label: Estadístiques, kind: stats}
+- year: 2015
+  color: "#52449b"
+  entries:
+    - {url: /albums-2015/, label: Àlbums, kind: album}
+    - {url: /singles-2015/, label: Singles, kind: song}
+    - {url: /les-millors-album-covers-del-2015/, label: Portades, kind: art}
+    - {url: /el-meu-any-en-msica-2015/, label: Estadístiques, kind: stats}
+    - {url: /els-meus-premis-2015/, label: Premis, kind: award}
+- year: 2014
+  color: "#944039"
+  entries:
+    - {url: /el-meu-any-en-msica-a-spotify/, label: Estadístiques, kind: stats}
+    - {url: /els-meus-premis-2014/, label: Premis, kind: award}
+    - {url: /2014-redemption/, label: Redemption, kind: archive}
+- year: 2013
+  color: "#254660"
+  entries:
+    - {url: /els-meus-premis/, label: Premis, kind: award}
