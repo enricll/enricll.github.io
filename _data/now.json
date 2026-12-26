@@ -1,0 +1,23 @@
+[
+  {
+    "kind": "album",
+    "label": "Disc més escoltat",
+    "title": "Últims 7 dies",
+    "detail": "Veure a Last.fm",
+    "url": "https://www.last.fm/user/enricll/library/albums?date_preset=LAST_7_DAYS"
+  },
+  {
+    "kind": "film",
+    "label": "Última pel·lícula",
+    "title": "Club Kid",
+    "detail": "13.12.2026",
+    "url": "https://letterboxd.com/enric/film/club-kid/"
+  },
+  {
+    "kind": "game",
+    "label": "Últim joc acabat",
+    "title": "Unavowed",
+    "detail": "19.12.2026",
+    "url": "https://howlongtobeat.com/game/54219"
+  }
+]
