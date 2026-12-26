@@ -9,7 +9,7 @@ layout: default
     <span class="metaItem"><svg class="metaIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="time">{{ reading_time | at_least: 1 }} min</span></span>{% if page.tags %}
     <span class="metaItem"><svg class="metaIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L3 12.3V3h9.3l7.7 7.7a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r=".8" fill="currentColor" stroke="none"/></svg><span class="srOnly">Etiquetes: </span>
   {% for tag in page.tags %}
-    <a href="/tags/#{{ tag | slugify }}" class="post-tag">{{ tag }}</a>
+    <a href="{{ '/blog/' | relative_url }}?tag={{ tag | slugify | url_encode }}" class="post-tag">{{ tag }}</a>
   {% endfor %}
     </span>{% endif %}
   </p>
