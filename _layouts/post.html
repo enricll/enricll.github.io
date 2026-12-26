@@ -21,6 +21,10 @@ layout: default
   {% endif %}
 
   {{ content }}
+  {% if reading_time >= 4 %}
+    <div class="read-progress" aria-hidden="true"></div>
+    <script defer src="{{ '/assets/js/read-progress.js' | relative_url }}"></script>
+  {% endif %}
 
   {% for season in site.data.year_in_review %}
     {% assign match = season.entries | where: 'url', page.url | first %}
@@ -28,11 +32,11 @@ layout: default
   {% endfor %}
   <nav class="reading-links" aria-label="Navegació entre articles">
     {% if page.previous.url %}
-    <a href="{{ page.previous.url | relative_url }}"><small>← Anterior</small>{{ page.previous.title | escape }}</a>
+    <a href="{{ page.previous.url | relative_url }}"><small>{% include arrow.html direction="left" %} Anterior</small>{{ page.previous.title | escape }}</a>
     {% endif %}
     {% if page.next.url %}
-    <a class="forward" href="{{ page.next.url | relative_url }}"><small>Següent →</small>{{ page.next.title | escape }}</a>
+    <a class="forward" href="{{ page.next.url | relative_url }}"><small>Següent {% include arrow.html direction="right" %}</small>{{ page.next.title | escape }}</a>
     {% endif %}
   </nav>
-  <div class="archive-back"><a href="{{ '/blog/' | relative_url }}">Tots els articles →</a></div>
+  <div class="archive-back"><a href="{{ '/blog/' | relative_url }}">Tots els articles {% include arrow.html direction="right" %}</a></div>
 </article>

@@ -93,3 +93,52 @@ body .content::after { content:none; }
 .night .archive-reset:hover { background:#303ca4; color:white; }
 .night .archive-year>summary::after { border-color:var(--link); }
 .night a:focus-visible,.night button:focus-visible { outline-color:#e0ff88; }
+
+body .content svg.inline-arrow {
+  display:inline-block; width:.9em; height:.9em; margin:0; vertical-align:-.07em;
+}
+.header [hidden] { display:none !important; }
+@media (max-width:799px) {
+  body .header { height:auto; position:relative; z-index:2; }
+  body .header .container {
+    display:grid; grid-template-columns:1fr auto auto; align-items:center;
+    padding:0 .6rem; width:100%; box-sizing:border-box;
+  }
+  .header .container::after { display:none; }
+  .header .container .logo { padding:0; margin:0; line-height:1.15; }
+  .header .logo a {
+    display:flex; align-items:center; min-height:54px; padding:0 .55rem;
+    color:white; touch-action:manipulation;
+  }
+  .header .container .switch-mode { position:static; grid-area:1/2; margin:0; }
+  .header .menu-button {
+    grid-area:1/3; min-height:44px; padding:0 .55rem; cursor:pointer;
+    font:inherit; color:white; background:none; border:0;
+  }
+  .header #main-nav {
+    grid-column:1/-1; position:static; clip:auto; max-height:none; width:100%;
+  }
+  .header #main-nav a { padding:.65rem .55rem; }
+}
+
+.rediscover:not([hidden]) {
+  margin:clamp(2rem,5vw,4rem) 0; padding:clamp(1.25rem,3vw,2rem);
+  background:var(--edition); color:#fff; display:grid;
+  grid-template-columns:1fr auto; align-items:center; gap:1.75rem 1rem;
+}
+.rediscover h2 {margin:0; color:inherit; font:500 1.65rem/1.1 'Tiempos Text',Georgia,serif;letter-spacing:-.04em}
+.rediscover button {
+  background:none; border:none; display:flex; align-items:center; gap:.6rem;
+  color:#e0ff88; min-height:44px; cursor:pointer; padding:0; font:.9rem var(--ui);
+}
+.rediscover button[hidden] {display:none}
+.rediscover button:hover {text-decoration:underline}
+#old-story {grid-column:1/-1; border-top:1px solid #ffffff60; padding-top:1rem}
+#old-story a {display:grid; gap:.6rem; color:white; text-decoration:none}
+#old-story time {font:.9rem var(--ui);color:#e0ff88}
+#old-story span {font:400 clamp(1.7rem,4vw,3rem)/1.1 'Tiempos Text',Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere}
+#old-story a:hover span {text-decoration:underline .04em; text-underline-offset:.12em}
+body .content .rediscover :focus-visible {outline:2px solid #e0ff88;outline-offset:3px}
+@media(max-width:380px){.rediscover h2{font-size:1.25rem}.rediscover button{font-size:.8rem;gap:.3rem}.rediscover:not([hidden]){padding:1rem;gap:1rem .25rem}}
+.read-line {position:fixed;inset:0 0 auto;height:2px;z-index:10;pointer-events:none;transform-origin:left;background:var(--link)}
+@media print{.read-line,.rediscover:not([hidden]){display:none}}
