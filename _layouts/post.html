@@ -2,41 +2,37 @@
 layout: default
 ---
 <article class="post">
-  {% if page.image %}
-    <div class="featuredImage">
-      <img src="{{ '/assets/img/' | prepend: site.baseurl | append: page.image }}" alt="" />
-    </div>
-  {% endif %}
   <h1 class="postTitle">{{ page.title }}</h1>
   {% assign reading_time = page.content | strip_html | number_of_words | plus: 199 | divided_by: 200 %}
   <p class="meta">
-    <span class="metaItem"><svg class="metaIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="srOnly">Publicat el </span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time></span>
-    <span class="metaItem"><svg class="metaIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="time">{{ reading_time }} min de lectura</span></span>{% if page.tags %}
-    <span class="metaItem"><svg class="metaIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L3 12.3V3h9.3l7.7 7.7a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r=".8" fill="currentColor" stroke="none"/></svg><span class="srOnly">Etiquetes: </span>
+    <span class="metaItem"><svg class="metaIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="srOnly">Publicat el </span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time></span>
+    <span class="metaItem"><svg class="metaIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="time">{{ reading_time | at_least: 1 }} min</span></span>{% if page.tags %}
+    <span class="metaItem"><svg class="metaIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L3 12.3V3h9.3l7.7 7.7a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r=".8" fill="currentColor" stroke="none"/></svg><span class="srOnly">Etiquetes: </span>
   {% for tag in page.tags %}
     <a href="/tags/#{{ tag | slugify }}" class="post-tag">{{ tag }}</a>
   {% endfor %}
     </span>{% endif %}
   </p>
 
+  {% if page.image %}
+    <div class="featuredImage">
+      <img src="{{ '/assets/img/' | prepend: site.baseurl | append: page.image }}" alt="" />
+    </div>
+  {% endif %}
+
   {{ content }}
 
-  <p class="post-return"><a href="{{ '/blog/' | prepend: site.baseurl }}">← Torna a l’arxiu del blog</a></p>
-
-  <nav class="postNav clearfix" aria-label="Articles relacionats per data">
+  {% for season in site.data.year_in_review %}
+    {% assign match = season.entries | where: 'url', page.url | first %}
+    {% if match %}{% include review-poster.html year=season.year %}{% break %}{% endif %}
+  {% endfor %}
+  <nav class="reading-links" aria-label="Navegació entre articles">
     {% if page.previous.url %}
-      <a class="prev{% if page.previous.image %} image{% endif %}" href="{{ page.previous.url | prepend: site.baseurl }}"><span>&laquo;&nbsp;{{ page.previous.title }}</span>
-      {% if page.previous.image %}
-        <img src="{{ '/assets/img/' | prepend: site.baseurl | append: page.previous.image }}" alt="">
-      {% endif %}
-      </a>
+    <a href="{{ page.previous.url | relative_url }}"><small>← Anterior</small>{{ page.previous.title | escape }}</a>
     {% endif %}
     {% if page.next.url %}
-      <a class="next{% if page.next.image %} image{% endif %}" href="{{ page.next.url | prepend: site.baseurl }}"><span>{{ page.next.title }}&nbsp;&raquo;</span>
-      {% if page.next.image %}
-        <img src="{{ '/assets/img/' | prepend: site.baseurl | append: page.next.image }}" alt="">
-      {% endif %}
-      </a>
+    <a class="forward" href="{{ page.next.url | relative_url }}"><small>Següent →</small>{{ page.next.title | escape }}</a>
     {% endif %}
   </nav>
+  <div class="archive-back"><a href="{{ '/blog/' | relative_url }}">Tots els articles →</a></div>
 </article>
