@@ -12,6 +12,34 @@
   var entries = Array.prototype.slice.call(archive.querySelectorAll("[data-archive-post]"));
   var indexPromise = null;
   var sequence = 0;
+  const toggle = form.querySelector('#tag-toggle');
+  const panel = form.querySelector('#tag-panel');
+  const list = form.querySelector('#tag-list');
+  const finder = form.querySelector('#tag-search');
+  const active = form.querySelector('#active-tag');
+  const labels = new Map(JSON.parse(document.getElementById('archive-tags').textContent));
+  const counts = new Map();
+  const postTags = new Map();
+  let selectedTag = '';
+  entries.forEach(entry => {
+    const tags = new Set(entry.dataset.tags.trim().split(/\s+/).filter(Boolean));
+    postTags.set(entry, tags);
+    tags.forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1));
+  });
+  const buttons = Array.from(labels.keys())
+    .sort((a,b) => labels.get(a).localeCompare(labels.get(b), 'ca', {numeric:true}))
+    .map(tag => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.tag = tag;
+      button.textContent = labels.get(tag);
+      const count = document.createElement('span');
+      count.textContent = counts.get(tag);
+      button.append(count);
+      button.addEventListener('click', () => chooseTag(tag === selectedTag ? '' : tag));
+      list.append(button);
+      return button;
+    });
 
   function normalize(value) {
     return (value || "")
@@ -36,9 +64,13 @@
     var currentSequence = ++sequence;
     var query = normalize(search.value);
     var terms = query.split(/\s+/).filter(Boolean);
-    var topic = archive.querySelector('[aria-pressed="true"]').dataset.topic;
+    var topic = archive.querySelector('[data-topic][aria-pressed="true"]').dataset.topic;
     var selectedCategory = topic === 'tot' ? '' : topic;
-    var hasFilters = terms.length || selectedCategory;
+    var hasFilters = terms.length || selectedCategory || selectedTag;
+    active.hidden = !selectedTag;
+    active.textContent = selectedTag ? labels.get(selectedTag) + '  ×' : '';
+    active.setAttribute('aria-label', 'Treu l’etiqueta ' + (labels.get(selectedTag) || ''));
+    buttons.forEach(button => button.setAttribute('aria-pressed', button.dataset.tag === selectedTag));
     var searchableTextByUrl = null;
 
     function applyFilter() {
@@ -54,7 +86,7 @@
         var matchesText = terms.every(function (term) { return text.indexOf(term) !== -1; });
         var categories = (entry.getAttribute("data-categories") || "").split(/\s+/);
         var matchesCategory = !selectedCategory || categories.indexOf(selectedCategory) !== -1;
-        var visible = matchesText && matchesCategory;
+        var visible = matchesText && matchesCategory && (!selectedTag || postTags.get(entry).has(selectedTag));
         entry.hidden = !visible;
         if (visible) visibleTotal += 1;
       });
@@ -89,13 +121,67 @@
   }
 
   form.addEventListener("submit", function (event) { event.preventDefault(); });
-  function select(button) {
-    topics.forEach(item => item.setAttribute('aria-pressed', item === button));
+  function filterTags() {
+    const term = normalize(finder.value);
+    buttons.forEach(button => button.hidden = !normalize(labels.get(button.dataset.tag)).includes(term));
+    panel.querySelector('[role=status]').hidden = buttons.some(button => !button.hidden);
+  }
+  function showPanel(open) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', open);
+    finder.value = '';
+    filterTags();
+    list.scrollTop = 0;
+  }
+  function save(replace) {
+    const url = new URL(location.href);
+    const topic = form.querySelector('[data-topic][aria-pressed=true]').dataset.topic;
+    url.hash = '';
+    url.searchParams.delete('etiquetes');
+    Object.entries({tag:selectedTag, tema:topic === 'tot' ? '' : topic, q:search.value.trim()})
+      .forEach(([key,value]) => value ? url.searchParams.set(key,value) : url.searchParams.delete(key));
+    if (url.href !== location.href) history[replace ? 'replaceState' : 'pushState'](null, '', url);
     update();
   }
-  topics.forEach(button => button.addEventListener('click', () => select(button)));
-  form.addEventListener('reset', () => setTimeout(() => select(topics[0]), 0));
-  search.addEventListener('input', update);
+  function chooseTag(tag) {
+    selectedTag = tag;
+    showPanel(false);
+    toggle.focus({preventScroll:true});
+    save();
+  }
+  function selectTopic(button) {
+    topics.forEach(item => item.setAttribute('aria-pressed', item === button));
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    selectedTag = labels.has(params.get('tag')) ? params.get('tag') : '';
+    search.value = params.get('q') || '';
+    selectTopic(Array.from(topics).find(b => b.dataset.topic === params.get('tema')) || topics[0]);
+    showPanel(params.has('etiquetes'));
+    update();
+  }
+  toggle.addEventListener('click', () => showPanel(panel.hidden));
+  finder.addEventListener('input', filterTags);
+  panel.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      showPanel(false);
+      toggle.focus();
+    }
+  });
+  active.addEventListener('click', () => chooseTag(''));
+  topics.forEach(button => button.addEventListener('click', () => {
+    selectTopic(button);
+    save();
+  }));
+  form.addEventListener('reset', event => {
+    event.preventDefault();
+    search.value = '';
+    selectTopic(topics[0]);
+    chooseTag('');
+  });
+  search.addEventListener('input', () => save(true));
+  window.addEventListener('popstate', restore);
   form.hidden = false;
-  update();
+  restore();
 }());
