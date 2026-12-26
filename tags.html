@@ -1,7 +1,18 @@
 ---
 layout: default
-title: Tags
+title: Etiquetes
+permalink: /tags/
 ---
+<script>
+  const archiveUrl = new URL("{{ '/blog/' | relative_url }}", location.origin);
+  if (location.hash.length > 1) {
+    archiveUrl.searchParams.set('tag', decodeURIComponent(location.hash.slice(1)));
+  } else {
+    archiveUrl.searchParams.set('etiquetes', '1');
+  }
+  location.replace(archiveUrl);
+</script>
+<noscript>
 
 <div class="tags-expo">
   <div class="tags-expo-list">
@@ -26,3 +37,5 @@ title: Tags
     {% endfor %}
   </div>
 </div>
+
+</noscript>
