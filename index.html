@@ -10,7 +10,7 @@ description: Pàgina personal d'Enric Llonch. Barcelona, enllaços i blog.
     <div class="welcome">
       <p>Encara tinc un <em>blog.</em></p>
       <p>Hi escric de tant en tant sobre música, cinema i videojocs. Últimament, sobretot, hi faig llistes.</p>
-      <nav aria-label="Perfils"><a href="https://www.linkedin.com/in/enricllonch/">LinkedIn ↗</a><a href="https://www.last.fm/user/enricll">Last.fm ↗</a></nav>
+      <nav aria-label="Perfils"><a href="https://www.linkedin.com/in/enricllonch/">LinkedIn {% include arrow.html direction="out" %}</a><a href="https://www.last.fm/user/enricll">Last.fm {% include arrow.html direction="out" %}</a></nav>
     </div>
     {% assign latest = site.data.year_in_review | first %}
     {% include review-poster.html year=latest.year %}
@@ -22,12 +22,12 @@ description: Pàgina personal d'Enric Llonch. Barcelona, enllaços i blog.
       <a href="{{ item.url | escape }}">
         <small>{% include review-icon.html kind=item.kind %}{{ item.label | escape }}</small>
         <span>{{ item.title | escape }}</span>
-        <small>{{ item.detail | escape }} ↗</small>
+        <small>{{ item.detail | escape }} {% include arrow.html direction="out" %}</small>
       </a>
       {% endfor %}
     </div>
   </section>
-  <div class="front-heading"><h2>Del blog</h2><a href="{{ '/blog/' | relative_url }}">Tots els articles →</a></div>
+  <div class="front-heading"><h2>Del blog</h2><a href="{{ '/blog/' | relative_url }}">Tots els articles {% include arrow.html direction="right" %}</a></div>
   <section class="picks" aria-label="Articles destacats">
     {% assign picks = '/cancons-2026/|/albums-2026/|/pelicules-2022/|/videojocs-2022/' | split: '|' %}
     {% for path in picks %}
@@ -36,9 +36,10 @@ description: Pàgina personal d'Enric Llonch. Barcelona, enllaços i blog.
       <a href="{{ story.url | relative_url }}">
         {% if forloop.first %}<img src="{{ '/assets/img/' | append: story.image | relative_url }}" alt="">{% endif %}
         <small>{{ story.date | date: '%d.%m.%Y' }}</small>
-        <span>{{ story.title | escape }} <b aria-hidden="true">↗</b></span>
+        <span>{{ story.title | escape }} <b aria-hidden="true">{% include arrow.html direction="out" %}</b></span>
       </a>
       {% endif %}
     {% endfor %}
   </section>
+  {% include from-archive.html %}
 </main>
