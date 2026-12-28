@@ -1,0 +1,24 @@
+.post .recordHero{display:grid;grid-template-columns:44% 1fr;grid-template-rows:1fr auto 1fr;column-gap:5%;align-items:center;margin:0 auto 1.65rem;padding:clamp(28px,5vw,56px) 0 1.8rem;border-bottom:1px solid var(--rule)}
+.post .recordHero .sleeve{grid-column:1;grid-row:1/4;display:block;margin:0;border:0;background:none;box-shadow:none}
+.post .recordHero .sleeve img{width:100%;height:auto;display:block;margin:0;padding:0;transform:none;border-radius:3px;box-shadow:0 8px 26px #0001}
+.post .recordHero h1.postTitle{align-self:end;margin:0;padding:0;text-align:left;letter-spacing:-.055em;font-size:clamp(40px,5.3vw,64px);line-height:1.04;color:var(--ink);overflow-wrap:anywhere}
+.recordHero h1 span{display:block;font:normal 22px/1.25 Tiempos,Georgia,serif;letter-spacing:-.02em;margin-bottom:8px;overflow-wrap:anywhere}
+.post .recordHero .meta{display:flex;flex-wrap:wrap;min-width:0;justify-content:flex-start;gap:10px;margin:18px 0 0;padding:0;color:var(--sub);font:14px/1.35 system-ui}
+.recordHero .metaItem{display:inline-flex;align-items:center;gap:5px}
+.recordHero .metaIcon{width:16px;height:16px}
+.post .recordHero a.listen:is(:link,:visited){align-self:start;justify-self:start;display:inline-flex;align-items:center;gap:10px;font:600 14px/1.2 system-ui;background:var(--ink);color:var(--bg);border:0;box-shadow:none;text-decoration:none;padding:14px 19px;border-radius:24px;margin-top:30px}
+.post .recordHero a.listen:hover{opacity:.8}
+@media(max-width:700px){
+.post .recordHero{display:flex;flex-direction:column;margin-bottom:1.2rem;padding-bottom:1.25rem}
+.post .recordHero h1.postTitle{align-self:center;text-align:center;order:-2;font-size:44px}
+.recordHero h1 span{font-size:20px;margin-bottom:4px}
+.post .recordHero .meta{order:-1;justify-content:center;margin:12px auto 22px}
+.post .recordHero .sleeve{width:min(90%,325px)}
+.post .recordHero a.listen:is(:link,:visited){align-self:center;margin-top:18px}
+}
+
+.post .recordHero.noArt{display:flex;flex-direction:column}
+.post .recordHero.noArt h1.postTitle,.post .recordHero.noArt .listen:is(:link,:visited){align-self:center;text-align:center}
+.post .recordHero.noArt .meta{justify-content:center}
+.post .recordHero .sleeve img{object-fit:contain}
+.post .recordHero .listen svg{flex:none}
