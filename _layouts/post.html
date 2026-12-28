@@ -2,7 +2,20 @@
 layout: default
 ---
 <article class="post">
-  <h1 class="postTitle">{{ page.title }}</h1>
+  {% if page.format == 'disc' %}
+    {% assign scheme = page.record_url | split: '://' | first %}
+    {% assign listen = false %}
+    {% if scheme == 'https' or scheme == 'http' %}{% assign listen = true %}{% endif %}
+    <section class="recordHero{% unless page.image %} noArt{% endunless %}">
+      {% if page.image %}
+        {% if listen %}<a class="sleeve" href="{{ page.record_url | escape }}" target="_blank" rel="noopener noreferrer">{% else %}<div class="sleeve">{% endif %}
+        <img src="{{ '/assets/img/' | append: page.image | relative_url | escape }}" alt="Portada del disc" width="640" height="640">
+        {% if listen %}</a>{% else %}</div>{% endif %}
+      {% endif %}
+      <h1 class="postTitle">{% if page.record_artist %}<span>{{ page.record_artist | escape }}</span>{% endif %}{{ page.record_title | default: page.title | escape }}</h1>
+  {% else %}
+    <h1 class="postTitle">{{ page.title }}</h1>
+  {% endif %}
   {% assign reading_time = page.content | strip_html | number_of_words | plus: 199 | divided_by: 200 %}
   <p class="meta">
     <span class="metaItem"><svg class="metaIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="srOnly">Publicat el </span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time></span>
@@ -14,7 +27,16 @@ layout: default
     </span>{% endif %}
   </p>
 
-  {% if page.image %}
+  {% if page.format == 'disc' %}
+      {% if listen %}
+        <a class="listen" href="{{ page.record_url | escape }}" target="_blank" rel="noopener noreferrer">
+          {% if page.record_provider == 'Bandcamp' %}<svg width="20" height="15" viewBox="0 0 24 16" aria-hidden="true"><path fill="currentColor" d="M0 15 7 1h17l-7 14Z"/></svg>{% endif %}
+          Escolta{% if page.record_provider %} a {{ page.record_provider | escape }}{% else %} el disc{% endif %}
+          {% include arrow.html direction="out" %}
+        </a>
+      {% endif %}
+    </section>
+  {% elsif page.image %}
     <div class="featuredImage">
       <img src="{{ '/assets/img/' | prepend: site.baseurl | append: page.image }}" alt="" />
     </div>
