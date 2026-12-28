@@ -1,0 +1,59 @@
+{% assign entries = site.posts | where_exp: "entry", "entry.format != 'disc'" | slice: 0, 4 %}
+{% assign picks = entries | map: 'url' %}
+<section class="stream" aria-labelledby="del-blog">
+  <div class="front-heading"><h2 id="del-blog">Del blog</h2><a href="{{ '/blog/' | relative_url }}">Tots els articles {% include arrow.html direction="right" %}</a></div>
+  {% for story in entries %}
+    {% assign kind = story.format | default: 'article' %}
+    {% assign body = story.content | strip %}
+    {% assign start = body | slice: 0, 32 %}
+    {% if start contains 'class="escriu-card"' and kind == 'nota' %}{% assign kind = 'enllac' %}{% endif %}
+    {% assign target = story.url | relative_url %}
+    {% assign external = '' %}
+    {% assign src = '' %}{% assign alt = nil %}
+    {% case kind %}
+    {% when 'foto' %}
+      {% assign label = 'Fotografia' %}
+      {% if body contains '<img ' %}
+        {% assign src = body | split: 'src="' | slice: 1 | first | split: '"' | first %}
+        {% assign alt = body | split: 'alt="' | slice: 1 | first | split: '"' | first %}
+      {% endif %}
+    {% when 'enllac' %}
+      {% assign label = 'Enllaç' %}
+      {% if body contains 'href="' %}
+        {% assign candidate = body | split: 'href="' | slice: 1 | first | split: '"' | first %}
+        {% assign protocol = candidate | split: '://' | first %}
+        {% if protocol == 'https' or protocol == 'http' %}
+          {% assign external = candidate %}
+          {% assign host = candidate | split: '/' | slice: 2 | first | remove_first: 'www.' %}
+          {% if start contains 'escriu-card' %}{% assign body = body | split: '</div>' | first %}{% assign card = body | append: '</div>' %}{% assign body = story.content | remove_first: card %}{% elsif start contains '<p><a href="' %}{% assign head = body | split: '</a>' | first | append: '</a>' %}{% assign body = body | remove_first: head %}{% endif %}
+        {% endif %}
+      {% endif %}
+    {% when 'nota' %}{% assign label = 'Nota' %}
+    {% else %}
+      {% assign label = 'Article' %}
+      {% if story.image %}{% assign src = '/assets/img/' | append: story.image | relative_url %}{% endif %}
+      {% if story.description and story.description != '' %}{% assign body = story.description %}{% else %}{% assign body = story.excerpt %}{% endif %}
+    {% endcase %}
+    <article class="entry entry-{{ kind | escape }}">
+      <a class="stamp" href="{{ target }}">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        {% case kind %}
+        {% when 'nota' %}<path d="M4 5h16v10l-5 5H4zM15 20v-5h5M8 9h8M8 13h3"/>
+        {% when 'foto' %}<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.4"/><path d="m4 18 5-5 3 3 4-5 5 5"/>
+        {% when 'enllac' %}<path d="m10 14 4-4M9 10l-3 3a4 4 0 0 0 6 6l3-3M15 14l3-3a4 4 0 0 0-6-6l-3 3"/>
+        {% else %}<path d="M4 5h16M4 10h16M4 15h16M4 20h9"/>
+        {% endcase %}</svg>{{ label }}</span>
+        <time datetime="{{ story.date | date_to_xmlschema }}">{{ story.date | date: '%d.%m.%Y' }}</time>
+      </a>
+      <div class="entry-body">
+        {% if src != '' %}<a class="entry-art" href="{{ target }}"><img src="{{ src | escape_once }}" loading="lazy" alt="{{ alt | default: story.title | escape_once }}"></a>{% endif %}
+        {% if kind == 'enllac' and external != '' %}
+          <a class="outside" href="{{ external | escape_once }}" rel="noopener noreferrer" target="_blank">{{ host | escape }} {% include arrow.html direction="out" %}</a>
+        {% endif %}
+        {% assign copy = body | strip_html | strip %}
+        {% unless kind == 'nota' or kind == 'foto' %}<h3><a href="{{ target }}">{{ story.title | escape }} {% include arrow.html direction="right" %}</a></h3>{% endunless %}
+        {% if copy != '' %}<a class="entry-copy" href="{{ target }}">{% if kind == 'article' %}{{ copy | truncatewords: 34, '…' | escape_once }}{% else %}{{ copy | escape_once | newline_to_br }}{% endif %}</a>{% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</section>

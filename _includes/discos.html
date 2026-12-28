@@ -1,0 +1,29 @@
+{% assign records = site.posts | where: 'format', 'disc' %}
+{% if records.size > 0 %}
+<section aria-labelledby="discos" class="record-list">
+  <div class="front-heading"><h2 id="discos">Discos</h2>
+  {% unless page.archive_discs %}<a href="{{ '/discos/' | relative_url }}">Tots els discos {% include arrow.html direction="right" %}</a>{% endunless %}</div>
+  {% assign count = 4 %}
+  {% if page.archive_discs %}{% assign count = records.size %}{% endif %}
+  <div class="covers{% if records.size == 1 %} solo{% elsif page.archive_discs %} complete{% endif %}">
+  {% for disc in records limit:count %}
+    {% assign artist = disc.record_artist | split: ' — ' %}
+    {% assign album = disc.record_title | default: disc.title %}
+    {% if artist.size == 2 and disc.title == album %}{% assign album = artist.last %}{% endif %}
+    <a href="{{ disc.url | relative_url }}">
+      {% if disc.image %}<img src="{{ '/assets/img/' | append: disc.image | relative_url | escape }}" width="480" height="480" alt="" loading="lazy">{% else %}<span class="blank-cover" aria-hidden="true">♪</span>{% endif %}
+      <span class="cover-caption">
+      {% if records.size == 1 %}
+        <small>{{ disc.record_artist | escape }}{% if disc.record_artist and disc.title != album and artist.size != 2 %} — {{ album | escape }}{% endif %}</small>
+        <strong>{{ disc.title | escape }} {% include arrow.html direction="out" %}</strong>
+        <span>{{ disc.content | strip_html | strip | truncatewords: 32, '…' | replace: '.…', '.' }}</span>
+      {% else %}
+        <small>{{ artist.first | escape }}</small>
+        <strong>{{ album | escape }}</strong>
+      {% endif %}
+      </span>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
