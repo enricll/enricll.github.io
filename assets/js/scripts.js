@@ -1,7 +1,4 @@
-// A $( document ).ready() block.
-$( document ).ready(function() {
-
-	// DropCap.js
-	var dropcaps = document.querySelectorAll(".dropcap");
-	window.Dropcap.layout(dropcaps, 2);
-});
+(() => {
+  const initials = document.querySelectorAll('.dropcap');
+  if (initials.length && window.Dropcap) window.Dropcap.layout(initials, 2);
+})();
