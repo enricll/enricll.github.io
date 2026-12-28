@@ -37,9 +37,13 @@ layout: default
       {% endif %}
     </section>
   {% elsif page.image %}
+    {% assign cover_path = '/assets/img/' | append: page.image %}
+    {% assign cover = site.static_files | where: 'path', cover_path | first %}
+    {% if cover %}
     <div class="featuredImage">
-      <img src="{{ '/assets/img/' | prepend: site.baseurl | append: page.image }}" alt="" />
+      <img src="{{ cover_path | relative_url | escape }}" alt="" />
     </div>
+    {% endif %}
   {% endif %}
 
   {{ content }}

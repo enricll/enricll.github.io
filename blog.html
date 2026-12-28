@@ -75,7 +75,11 @@ permalink: /blog/
                   <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m' }}</time>
                   <span>{{ post.title | escape }}</span>
                   <small>{{ archive_reading_time | at_least: 1 }} min</small>
-                  {% if post.image %}<img loading="lazy" alt="" src="{{ '/assets/img/' | append: post.image | relative_url }}">{% endif %}
+                  {% if post.image %}
+                    {% assign cover_path = '/assets/img/' | append: post.image %}
+                    {% assign cover_file = site.static_files | where: 'path', cover_path | first %}
+                    {% if cover_file %}<img loading="lazy" alt="" src="{{ cover_path | relative_url | escape }}">{% endif %}
+                  {% endif %}
                 </a></h3>
               </li>
             {% endif %}

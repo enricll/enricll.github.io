@@ -3,6 +3,7 @@ description: Un blog personal força impersonal, fet a estones per Enric Llonch.
 url: https://enricllonch.com
 baseurl: ""
 timezone: Europe/Madrid
+paginate: 10
 paginate_path: "/blog/page:num/"
 permalink: /:title/
 author:
@@ -10,8 +11,13 @@ author:
 
 markdown: kramdown
 highlighter: rouge
-gems: [jekyll-paginate]
-paginate: 10
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - "assets/img/**/*.psd"
+  - "assets/img/*.psd"
 
 defaults:
   - scope:
@@ -37,4 +43,5 @@ social:
     - linkedin: https://www.linkedin.com/in/enricllonch/
 
 plugins:
+ - jekyll-paginate
  - jekyll-sitemap
