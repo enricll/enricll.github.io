@@ -1,0 +1,335 @@
+[
+  {
+    "artist": "2hollis",
+    "title": "star",
+    "genres": "digicore · electropop",
+    "track": "burn",
+    "cover": "albums-2025/01-2hollis.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "7038634357",
+    "title": "Waterfall Horizon",
+    "genres": "ambient · electrònica experimental",
+    "track": "Eye Contact",
+    "cover": "albums-2025/02-7038634357.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Addison Rae",
+    "title": "Addison",
+    "genres": "pop · synth-pop",
+    "track": "Aquamarine",
+    "cover": "albums-2025/03-addison-rae.webp",
+    "ep": false,
+    "spotify": "2ffVa2UhHUDwMHnr685zJ4"
+  },
+  {
+    "artist": "Burial",
+    "title": "Comafields / Imaginary Festival",
+    "genres": "ambient · future garage",
+    "track": "Comafields",
+    "cover": "albums-2025/04-burial.webp",
+    "ep": true,
+    "spotify": ""
+  },
+  {
+    "artist": "Chase Icon",
+    "title": "Icon Baby",
+    "genres": "electropop · club",
+    "track": "Bubblegum",
+    "cover": "albums-2025/05-chase-icon.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Cult Member",
+    "title": "New Life",
+    "genres": "house · breakbeat",
+    "track": "Perfume and Denim",
+    "cover": "albums-2026/60-cult-member-new-life.webp",
+    "ep": false,
+    "spotify": "0WH5YamAVud3swr26NHitS"
+  },
+  {
+    "artist": "DJ Billybool",
+    "title": "DYR",
+    "genres": "trance · eurodance",
+    "track": "STOCKHOLMSVECKAN",
+    "cover": "albums-2025/07-dj-billybool.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Frost Children",
+    "title": "SISTER",
+    "genres": "electroclash · dance pop",
+    "track": "ELECTRIC",
+    "cover": "albums-2025/08-frost-children.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Headache",
+    "title": "Thank You for Almost Everything",
+    "genres": "spoken word · trip-hop",
+    "track": "I Appreciate You",
+    "cover": "albums-2025/09-headache.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Himera",
+    "title": "Now I Know What Dreams Are Made Of",
+    "genres": "trance · ambient",
+    "track": "Keep Me Safe",
+    "cover": "albums-2025/10-himera.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Isla Den",
+    "title": "Emotional Dance Music",
+    "genres": "dream pop · trance",
+    "track": "Kiss The Light",
+    "cover": "albums-2026/48-isla-den-emotional-dance-music.webp",
+    "ep": false,
+    "spotify": "3UlMqkQoOo5t1F3H2rEC46"
+  },
+  {
+    "artist": "James K",
+    "title": "Friend",
+    "genres": "dream pop · trip-hop",
+    "track": "Blinkmoth (July Mix)",
+    "cover": "albums-2025/12-james-k.webp",
+    "ep": false,
+    "spotify": "5clpTIKRLA4BTRVwrtacPp"
+  },
+  {
+    "artist": "Kelela",
+    "title": "In the Blue Light (Live)",
+    "genres": "R&B alternatiu · jazz",
+    "track": "Raven (unplugged)",
+    "cover": "albums-2025/13-kelela.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Klein",
+    "title": "sleep with a cane",
+    "genres": "experimental · ambient",
+    "track": "score for J",
+    "cover": "albums-2025/14-klein.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Malibu",
+    "title": "Vanities",
+    "genres": "ambient · dream pop",
+    "track": "Nu",
+    "cover": "albums-2026/47-malibu-vanities.webp",
+    "ep": false,
+    "spotify": "7ePZ3EZLrbIXyms6fc9hJd"
+  },
+  {
+    "artist": "Mallrat",
+    "title": "Light hit my face like a straight right",
+    "genres": "indie pop · electrònica",
+    "track": "Pavement",
+    "cover": "albums-2025/16-mallrat.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Mechatok",
+    "title": "Wide Awake",
+    "genres": "electropop · club",
+    "track": "Don't Say No",
+    "cover": "albums-2025/17-mechatok.webp",
+    "ep": false,
+    "spotify": "0zXkNrPiubPQ6xuBBN0ssu"
+  },
+  {
+    "artist": "Mythologen",
+    "title": "Eurovision",
+    "genres": "electrònica · house",
+    "track": "Pure Energy",
+    "cover": "albums-2025/18-mythologen.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Neutro Gris",
+    "title": "Music4Salvation (I)",
+    "genres": "ambient · electrònica experimental",
+    "track": "Fake Angels",
+    "cover": "albums-2025/19-neutro-gris.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Niko Demus",
+    "title": "Cruise Control",
+    "genres": "house · trance",
+    "track": "North Atlantic",
+    "cover": "albums-2025/20-niko-demus.webp",
+    "ep": true,
+    "spotify": ""
+  },
+  {
+    "artist": "Ninajirachi",
+    "title": "I Love My Computer",
+    "genres": "electro house · dance pop",
+    "track": "iPod Touch",
+    "cover": "albums-2025/21-ninajirachi.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Oklou",
+    "title": "choke enough",
+    "genres": "art pop · ambient pop",
+    "track": "harvest sky",
+    "cover": "albums-2025/22-oklou.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Oli XL",
+    "title": "Lick The Lens – Pt.1",
+    "genres": "IDM · pop experimental",
+    "track": "NOSEBLEED MELODY",
+    "cover": "albums-2025/23-oli-xl.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Oneohtrix Point Never",
+    "title": "Tranquilizer",
+    "genres": "electrònica experimental · ambient",
+    "track": "Lifeworld",
+    "cover": "albums-2025/24-oneohtrix-point-never.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Quiet Light",
+    "title": "Pure Hearts",
+    "genres": "indie folk · dream pop",
+    "track": "Bronco",
+    "cover": "albums-2026/56-quiet-light-pure-hearts.webp",
+    "ep": false,
+    "spotify": "47wPbwkIF47pi4tNYSoBKj"
+  },
+  {
+    "artist": "Rafael Toral",
+    "title": "Traveling Light",
+    "genres": "ambient · electroacústica",
+    "track": "Solitude",
+    "cover": "albums-2025/26-rafael-toral.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Saya Gray",
+    "title": "SAYA",
+    "genres": "art pop · indie folk",
+    "track": "SHELL ( OF A MAN )",
+    "cover": "albums-2025/27-saya-gray.webp",
+    "ep": false,
+    "spotify": "4w5yIvQJ8vlxDnMyN8A8qE"
+  },
+  {
+    "artist": "Six Sex",
+    "title": "X-Sex",
+    "genres": "reggaeton · club",
+    "track": "Performance Actitud (Pose)",
+    "cover": "albums-2025/28-six-sex.webp",
+    "ep": true,
+    "spotify": ""
+  },
+  {
+    "artist": "Smerz",
+    "title": "Big city life",
+    "genres": "art pop · trip-hop",
+    "track": "Big city life",
+    "cover": "albums-2025/29-smerz.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Tate McRae",
+    "title": "So Close To What",
+    "genres": "dance pop · R&B",
+    "track": "Sports car",
+    "cover": "albums-2025/30-tate-mcrae.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "The Hellp",
+    "title": "Riviera",
+    "genres": "electroclash · synth-pop",
+    "track": "Country Road",
+    "cover": "albums-2025/31-the-hellp.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Tristan Perich",
+    "title": "Infinity Gradient",
+    "genres": "minimalisme · electrònica",
+    "track": "Infinity Gradient: Opening",
+    "cover": "albums-2025/32-tristan-perich.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Trigore",
+    "title": "Rapports & Perspectives",
+    "genres": "ambient · electrònica",
+    "track": "Pop culture",
+    "cover": "albums-2025/33-trigore.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Two Shell",
+    "title": "IIcons",
+    "genres": "UK bass · club",
+    "track": "Clutch",
+    "cover": "albums-2025/34-two-shell.webp",
+    "ep": false,
+    "spotify": "5luNrKLzFPKbr8kDIXYoCY"
+  },
+  {
+    "artist": "Wet",
+    "title": "Two Lives",
+    "genres": "indie pop · dream pop",
+    "track": "Rosy",
+    "cover": "albums-2025/35-wet.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "Womb",
+    "title": "One Is Always Heading Somewhere",
+    "genres": "dream pop · shoegaze",
+    "track": "One Is Always Heading Somewhere",
+    "cover": "albums-2025/36-womb.webp",
+    "ep": false,
+    "spotify": ""
+  },
+  {
+    "artist": "yawning portal",
+    "title": "Anywhere",
+    "genres": "ambient · trance",
+    "track": "In Iowa",
+    "cover": "albums-2026/53-yawning-portal-anywhere.webp",
+    "ep": false,
+    "spotify": "1vq309zi0LQUa0oEvoN3ou"
+  }
+]
