@@ -4,6 +4,9 @@
     - {url: /albums-2026/, label: 'Àlbums i EPs', kind: album}
     - {url: /cancons-2026/, label: Cançons, kind: song}
 - year: 2025
+  color: "#704034"
+  entries:
+    - {url: /albums-2025/, label: 'Àlbums i EPs', kind: album}
 - year: 2024
 - year: 2023
 - year: 2022
